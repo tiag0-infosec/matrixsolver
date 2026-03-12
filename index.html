@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Solver — Linear Algebra Calculator</title>
+
+<!-- PWA / Home Screen Icon -->
+<meta name="application-name" content="MatrixSolver">
+<meta name="apple-mobile-web-app-title" content="MatrixSolver">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBhMGEwZiIvPgogIDxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI4MCIgZmlsbD0iIzExMTExOCIvPgogIDxyZWN0IHg9IjgwIiB5PSI4MCIgd2lkdGg9IjM1MiIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjZjBlYjllIiBvcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjIzMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2U4ZTRkOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9Ii0yIj5NQVQ8L3RleHQ+CiAgPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmMGViOWUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+U09MPC90ZXh0PgogIDxyZWN0IHg9IjgwIiB5PSIzODkiIHdpZHRoPSIzNTIiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iI2YwZWI5ZSIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPg==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBhMGEwZiIvPgogIDxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI4MCIgZmlsbD0iIzExMTExOCIvPgogIDxyZWN0IHg9IjgwIiB5PSI4MCIgd2lkdGg9IjM1MiIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjZjBlYjllIiBvcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjIzMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2U4ZTRkOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9Ii0yIj5NQVQ8L3RleHQ+CiAgPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmMGViOWUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+U09MPC90ZXh0PgogIDxyZWN0IHg9IjgwIiB5PSIzODkiIHdpZHRoPSIzNTIiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iI2YwZWI5ZSIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPg==">
+
+<!-- PWA Manifest inline -->
+<script>
+const manifestData = {
+  name: "Matrix Solver — Linear Algebra Calculator",
+  short_name: "MatrixSolver",
+  description: "Step-by-step linear algebra calculator",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#0a0a0f",
+  theme_color: "#0a0a0f",
+  icons: [{
+    src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBhMGEwZiIvPgogIDxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI4MCIgZmlsbD0iIzExMTExOCIvPgogIDxyZWN0IHg9IjgwIiB5PSI4MCIgd2lkdGg9IjM1MiIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjZjBlYjllIiBvcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjIzMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2U4ZTRkOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9Ii0yIj5NQVQ8L3RleHQ+CiAgPHRleHQgeD0iMjU2IiB5PSIzNDAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmMGViOWUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+U09MPC90ZXh0PgogIDxyZWN0IHg9IjgwIiB5PSIzODkiIHdpZHRoPSIzNTIiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iI2YwZWI5ZSIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPg==",
+    sizes: "512x512",
+    type: "image/svg+xml",
+    purpose: "any maskable"
+  }]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+document.addEventListener('DOMContentLoaded', () => {
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = manifestURL;
+  document.head.appendChild(link);
+});
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0f; color: #e8e4d9; font-family: 'Space Mono', monospace; }
+.app { min-height: 100vh; background: #0a0a0f; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.2rem; flex-wrap: wrap; gap: 1rem; }
+h1 { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; letter-spacing: -2px; color: #f0eb9e; line-height: 1.1; }
+.pill-switch { display: flex; background: #161718; border: 1px solid #2a2b2f; border-radius: 99px; padding: 3px; gap: 2px; height: fit-content; margin-top: 0.5rem; }
+.pill-btn { border: none; background: transparent; color: #5a5870; font-family: 'Space Mono', monospace; font-size: 18px; padding: 4px 10px; border-radius: 99px; cursor: pointer; transition: all 0.18s ease; line-height: 1; }
+.pill-btn:hover { color: #f0eb9e; }
+.pill-btn.active { background: #1e1f22; color: #f0eb9e; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+.subtitle { color: #5a5870; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.4rem; margin-top: 0.4rem; }
+.credit { color: #3a3850; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem; font-style: italic; }
+.credit span { color: #6a64a0; }
+.ops-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.op-btn { background: transparent; border: 1px solid #2a2a3a; color: #8884a8; padding: 0.5rem 1rem; font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; transition: all 0.2s; }
+.op-btn:hover { border-color: #f0eb9e; color: #f0eb9e; }
+.op-btn.active { border-color: #f0eb9e; color: #0a0a0f; background: #f0eb9e; }
+.section { background: #111118; border: 1px solid #1e1e2e; padding: 1.5rem; margin-bottom: 1.5rem; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #5a5870; margin-bottom: 1rem; }
+.size-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.size-controls label { font-size: 0.7rem; color: #8884a8; }
+.size-input { width: 48px; background: #0a0a0f; border: 1px solid #2a2a3a; color: #f0eb9e; padding: 0.3rem 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; text-align: center; }
+.matrix-grid { display: inline-grid; gap: 4px; }
+.matrix-cell { width: 56px; height: 40px; background: #0e0e18; border: 1px solid #1e1e2e; color: #e8e4d9; font-family: 'Space Mono', monospace; font-size: 0.85rem; text-align: center; transition: border-color 0.15s; }
+.matrix-cell:focus { outline: none; border-color: #f0eb9e; background: #14141f; }
+.matrices-row { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
+.matrix-bracket { display: flex; align-items: center; gap: 8px; }
+.bracket { font-size: 2.5rem; color: #f0eb9e; line-height: 1; font-weight: 100; }
+.scalar-input { width: 80px; background: #0a0a0f; border: 1px solid #2a2a3a; color: #f0eb9e; padding: 0.4rem 0.6rem; font-family: 'Space Mono', monospace; font-size: 0.9rem; text-align: center; }
+.scalar-input:focus { outline: none; border-color: #f0eb9e; }
+.solve-btn { background: #f0eb9e; border: none; color: #0a0a0f; padding: 0.8rem 2rem; font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 1.5rem; }
+.solve-btn:hover { background: #fff; transform: translateY(-1px); }
+.result-section { background: #0e0e18; border: 1px solid #f0eb9e44; padding: 1.5rem; margin-top: 1.5rem; }
+.result-value { font-size: 1.2rem; color: #f0eb9e; font-family: 'Space Mono', monospace; }
+.result-cell { width: 56px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: #f0eb9e; background: #12121e; border: 1px solid #2a2a4a; font-family: 'Space Mono', monospace; }
+.error { color: #ff6b6b; font-size: 0.8rem; margin-top: 0.5rem; border-left: 2px solid #ff6b6b; padding-left: 0.8rem; }
+.op-symbol { font-size: 2rem; color: #5a5870; align-self: center; padding-top: 0.5rem; }
+.tag { display: inline-block; background: #f0eb9e22; border: 1px solid #f0eb9e44; color: #f0eb9e; font-size: 0.6rem; letter-spacing: 2px; padding: 0.15rem 0.5rem; text-transform: uppercase; margin-bottom: 0.8rem; }
+.procedure-section { margin-top: 1.5rem; border-top: 1px solid #1e1e2e; padding-top: 1.5rem; }
+.procedure-title { font-family: 'Syne', sans-serif; font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: #a0a090; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+.procedure-title::before { content: ''; display: inline-block; width: 20px; height: 1px; background: #a0a090; }
+.step-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.step-item { display: flex; gap: 1rem; align-items: flex-start; animation: fadeIn 0.3s ease both; }
+.step-item:nth-child(1){animation-delay:.05s}.step-item:nth-child(2){animation-delay:.1s}
+.step-item:nth-child(3){animation-delay:.15s}.step-item:nth-child(4){animation-delay:.2s}
+.step-item:nth-child(5){animation-delay:.25s}.step-item:nth-child(6){animation-delay:.3s}
+.step-item:nth-child(7){animation-delay:.35s}.step-item:nth-child(8){animation-delay:.4s}
+@keyframes fadeIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.step-num { min-width: 24px; height: 24px; background: #f0eb9e22; border: 1px solid #f0eb9e55; color: #f0eb9e; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.step-body { flex: 1; }
+.step-label { font-size: 0.7rem; color: #c8c4b8; line-height: 1.6; }
+.step-formula { font-size: 0.72rem; color: #8884a8; margin-top: 0.3rem; font-family: 'Space Mono', monospace; background: #0a0a14; border-left: 2px solid #3a3860; padding: 0.3rem 0.6rem; white-space: pre-wrap; line-height: 1.7; }
+footer { border-top: 1px solid #1e1e2e; padding: 1.2rem 2rem; text-align: center; margin-top: 3rem; }
+footer span { font-family: 'Space Mono', monospace; font-size: 11px; color: #3a3850; letter-spacing: .06em; }
+footer span b { color: #6a64a0; font-weight: normal; }
+@media(max-width:600px){ .app{padding:1.2rem;} h1{font-size:2rem;} .matrices-row{gap:1.5rem;} }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+'use strict';
+const {useState,createElement:h,Fragment} = React;
+
+const T = {
+  en:{subtitle:"Linear Algebra Calculator",credit:"concept by",matrixA:"MATRIX A",matrixB:"MATRIX B",rows:"Rows",cols:"Cols",scalar:"SCALAR k",vectorB:"VECTOR b",power:"POWER n",calculate:"▶ Calculate",result:"Result",procedureTitle:"Step-by-step procedure",solveLabel:"SOLUTION x",resultLabel:"RESULT",errors:{sameSize:"Matrices must have the same size.",colsRows:(ac,br)=>`Columns of A (${ac}) ≠ Rows of B (${br})`,invalidScalar:"Invalid scalar value.",squareMatrix:"Matrix must be square.",singular:"Matrix is singular (det ≈ 0). No inverse exists.",squareForSolve:"Matrix A must be square for Ax = b.",noUniqueSol:"The system has no unique solution.",invalidPower:"Power must be a non-negative integer."},s:{pos:"Position",elem:"Element",diagonal:"Diagonal elements",sum:"Sum",solution:"Solution",more:n=>`... (${n} more iterations)`,addVerify:(r,c)=>`A is ${r}×${c}  and  B is ${r}×${c}  ✓`,addFormula:sym=>`Operate each element at position (i,j): C[i][j] = A[i][j] ${sym} B[i][j]`,mulCompat:(k,r,c)=>`Columns of A (${k}) = Rows of B (${k}) ✓  →  Result: ${r}×${c}`,mulFormula:"Formula: C[i][j] = Σ A[i][l] · B[l][j]  for each (i, j)",scaleFormula:k=>`Multiply every element by k = ${k}: C[i][j] = k · A[i][j]`,transposeMethod:"Transpose swaps rows ↔ columns: Aᵀ[i][j] = A[j][i]",transposeSize:(r,c)=>`Original: ${r}×${c}  →  Transposed: ${c}×${r}`,det1x1:"1×1 matrix: determinant equals the single element.",det2x2:"Formula for 2×2 matrix: det(A) = a·d − b·c",det2x2id:"Identify elements:",det2x2calc:"Calculate:",detLaplace:"Cofactor expansion along the first row (Laplace rule):",detLaplaceF:"det(A) = Σ (−1)^(1+j) · A[1][j] · det(Mⱼ)",detCofactor:(j,v)=>`Cofactor C[1][${j}], element = ${v}:`,detSumAll:"Sum all cofactors:",invMethod:"Method: Gauss-Jordan — build augmented matrix [A | I].",invMethodDetail:"Apply row operations until A → I. The right side becomes A⁻¹.",invVerifyDet:"Verify det(A) ≠ 0:",invBuild:n=>`Build [A | I${n}]:`,invElim:"Apply Gauss-Jordan elimination:",invElimDetail:"For each column:\n  1. Choose pivot (first non-zero)\n  2. Normalize pivot row\n  3. Eliminate column in all other rows",invResult:"Result — A⁻¹:",rankDef:"Rank = number of non-zero pivots in row echelon form (linearly independent rows).",rankElim:"Apply Gaussian elimination:",rankElimDetail:"For each column:\n  1. Find non-zero pivot\n  2. Swap rows if needed\n  3. Normalize pivot row\n  4. Eliminate column in remaining rows",rankCount:"Count rows with pivot ≠ 0:",traceDef:"Trace = sum of the main diagonal elements.",traceFormula:"tr(A) = Σ A[i][i]",solveSystem:n=>`System of ${n} equations with ${n} unknowns: Ax = b`,solveAug:"Build augmented matrix [A | b]:",solveElim:"Apply Gaussian elimination with back substitution:",solveElimDetail:"1. Reduce to upper triangular form\n2. Back-substitute to obtain x",solveVerify:"Verification  A·x = b:",solveRow:i=>`row ${i}:`,powerDef:n=>`Matrix power: A^${n} = A multiplied by itself ${n} time(s).`,power0:"A^0 = I (identity matrix)",powerN:n=>`A^${n} = A · A · … · A  (${n} factors)`,powerStart:n=>`Start with R = I (${n}×${n} identity):`,powerIter:i=>`Iteration ${i}: R = R · A`,powerIterNote:"(standard matrix multiplication)",powerResult:n=>`Result A^${n}:`}},
+  tr:{subtitle:"Doğrusal Cebir Hesaplayıcı",credit:"fikir:",matrixA:"MATRİS A",matrixB:"MATRİS B",rows:"Satır",cols:"Sütun",scalar:"SKALER k",vectorB:"VEKTÖR b",power:"ÜS n",calculate:"▶ Hesapla",result:"Sonuç",procedureTitle:"Adım adım prosedür",solveLabel:"ÇÖZÜM x",resultLabel:"SONUÇ",errors:{sameSize:"Matrisler aynı boyutta olmalıdır.",colsRows:(ac,br)=>`A sütunları (${ac}) ≠ B satırları (${br})`,invalidScalar:"Geçersiz skaler değer.",squareMatrix:"Matris kare olmalıdır.",singular:"Matris tekil (det ≈ 0). Tersi yoktur.",squareForSolve:"Ax = b için A kare matris olmalıdır.",noUniqueSol:"Sistemin tek çözümü yok.",invalidPower:"Üs negatif olmayan bir tam sayı olmalıdır."},s:{pos:"Konum",elem:"Eleman",diagonal:"Köşegen elemanları",sum:"Toplam",solution:"Çözüm",more:n=>`... (${n} adım daha)`,addVerify:(r,c)=>`A: ${r}×${c}  ve  B: ${r}×${c}  ✓`,addFormula:sym=>`Her (i,j) konumundaki elemanı işle: C[i][j] = A[i][j] ${sym} B[i][j]`,mulCompat:(k,r,c)=>`A sütunları (${k}) = B satırları (${k}) ✓  →  Sonuç: ${r}×${c}`,mulFormula:"Formül: C[i][j] = Σ A[i][l] · B[l][j]  her (i, j) için",scaleFormula:k=>`Her elemanı k = ${k} ile çarp: C[i][j] = k · A[i][j]`,transposeMethod:"Transpoze satır ↔ sütunları değiştirir: Aᵀ[i][j] = A[j][i]",transposeSize:(r,c)=>`Orijinal: ${r}×${c}  →  Transpoze: ${c}×${r}`,det1x1:"1×1 matris: determinant tek elemana eşittir.",det2x2:"2×2 matris formülü: det(A) = a·d − b·c",det2x2id:"Elemanları tanımla:",det2x2calc:"Hesapla:",detLaplace:"İlk satır boyunca kofaktör açılımı (Laplace kuralı):",detLaplaceF:"det(A) = Σ (−1)^(1+j) · A[1][j] · det(Mⱼ)",detCofactor:(j,v)=>`Kofaktör C[1][${j}], eleman = ${v}:`,detSumAll:"Tüm kofaktörleri topla:",invMethod:"Yöntem: Gauss-Jordan — [A | I] genişletilmiş matrisi oluştur.",invMethodDetail:"A → I olana dek satır işlemleri uygula. Sağ taraf A⁻¹ olur.",invVerifyDet:"det(A) ≠ 0 olduğunu doğrula:",invBuild:n=>`[A | I${n}] oluştur:`,invElim:"Gauss-Jordan eliminasyonu uygula:",invElimDetail:"Her sütun için:\n  1. Pivot seç (sıfırdan farklı ilk eleman)\n  2. Pivot satırını normalleştir\n  3. Diğer satırlarda sütunu sıfırla",invResult:"Sonuç — A⁻¹:",rankDef:"Rank = satır eşelon formundaki sıfırdan farklı pivot sayısı (doğrusal bağımsız satırlar).",rankElim:"Gauss eliminasyonu uygula:",rankElimDetail:"Her sütun için:\n  1. Sıfırdan farklı pivot bul\n  2. Gerekirse satırları değiştir\n  3. Pivot satırını normalleştir\n  4. Kalan satırlarda sütunu sıfırla",rankCount:"Pivot ≠ 0 olan satırları say:",traceDef:"İz (trace) = ana köşegen elemanlarının toplamı.",traceFormula:"tr(A) = Σ A[i][i]",solveSystem:n=>`${n} bilinmeyenli ${n} denklem sistemi: Ax = b`,solveAug:"Genişletilmiş matris [A | b] oluştur:",solveElim:"Geri ikame ile Gauss eliminasyonu uygula:",solveElimDetail:"1. Üst üçgen forma indir\n2. x elde etmek için geriye ikame",solveVerify:"Doğrulama  A·x = b:",solveRow:i=>`satır ${i}:`,powerDef:n=>`Matris üssü: A^${n} = A'nın kendisiyle ${n} kez çarpımı.`,power0:"A^0 = I (birim matris)",powerN:n=>`A^${n} = A · A · … · A  (${n} çarpan)`,powerStart:n=>`R = I ile başla (${n}×${n} birim matris):`,powerIter:i=>`Adım ${i}: R = R · A`,powerIterNote:"(standart matris çarpımı)",powerResult:n=>`Sonuç A^${n}:`}},
+  es:{subtitle:"Calculadora de Álgebra Lineal",credit:"idea de",matrixA:"MATRIZ A",matrixB:"MATRIZ B",rows:"Filas",cols:"Columnas",scalar:"ESCALAR k",vectorB:"VECTOR b",power:"POTENCIA n",calculate:"▶ Calcular",result:"Resultado",procedureTitle:"Procedimiento paso a paso",solveLabel:"SOLUCIÓN x",resultLabel:"RESULTADO",errors:{sameSize:"Las matrices deben tener el mismo tamaño.",colsRows:(ac,br)=>`Columnas de A (${ac}) ≠ Filas de B (${br})`,invalidScalar:"Valor escalar inválido.",squareMatrix:"La matriz debe ser cuadrada.",singular:"La matriz es singular (det ≈ 0). No tiene inversa.",squareForSolve:"La matriz A debe ser cuadrada para Ax = b.",noUniqueSol:"El sistema no tiene solución única.",invalidPower:"La potencia debe ser un entero no negativo."},s:{pos:"Posición",elem:"Elemento",diagonal:"Elementos diagonales",sum:"Suma",solution:"Solución",more:n=>`... (${n} iteraciones más)`,addVerify:(r,c)=>`A es ${r}×${c}  y  B es ${r}×${c}  ✓`,addFormula:sym=>`Operar cada elemento en posición (i,j): C[i][j] = A[i][j] ${sym} B[i][j]`,mulCompat:(k,r,c)=>`Columnas de A (${k}) = Filas de B (${k}) ✓  →  Resultado: ${r}×${c}`,mulFormula:"Fórmula: C[i][j] = Σ A[i][l] · B[l][j]  para cada (i, j)",scaleFormula:k=>`Multiplicar cada elemento por k = ${k}: C[i][j] = k · A[i][j]`,transposeMethod:"La transpuesta intercambia filas ↔ columnas: Aᵀ[i][j] = A[j][i]",transposeSize:(r,c)=>`Original: ${r}×${c}  →  Transpuesta: ${c}×${r}`,det1x1:"Matriz 1×1: el determinante es el único elemento.",det2x2:"Fórmula para 2×2: det(A) = a·d − b·c",det2x2id:"Identificar los elementos:",det2x2calc:"Calcular:",detLaplace:"Expansión por cofactores de la primera fila (regla de Laplace):",detLaplaceF:"det(A) = Σ (−1)^(1+j) · A[1][j] · det(Mⱼ)",detCofactor:(j,v)=>`Cofactor C[1][${j}], elemento = ${v}:`,detSumAll:"Sumar todos los cofactores:",invMethod:"Método: Gauss-Jordan — construir la matriz aumentada [A | I].",invMethodDetail:"Aplicar operaciones de fila hasta A → I. El lado derecho se convierte en A⁻¹.",invVerifyDet:"Verificar que det(A) ≠ 0:",invBuild:n=>`Construir [A | I${n}]:`,invElim:"Aplicar eliminación Gauss-Jordan:",invElimDetail:"Para cada columna:\n  1. Elegir pivote (primer elemento no nulo)\n  2. Normalizar la fila del pivote\n  3. Eliminar la columna en las demás filas",invResult:"Resultado — A⁻¹:",rankDef:"Rango = número de pivotes no nulos en la forma escalonada (filas linealmente independientes).",rankElim:"Aplicar eliminación Gaussiana:",rankElimDetail:"Para cada columna:\n  1. Encontrar pivote no nulo\n  2. Intercambiar filas si es necesario\n  3. Normalizar fila del pivote\n  4. Eliminar la columna en filas restantes",rankCount:"Contar filas con pivote ≠ 0:",traceDef:"Traza = suma de los elementos de la diagonal principal.",traceFormula:"tr(A) = Σ A[i][i]",solveSystem:n=>`Sistema de ${n} ecuaciones con ${n} incógnitas: Ax = b`,solveAug:"Construir la matriz aumentada [A | b]:",solveElim:"Aplicar eliminación Gaussiana con sustitución regresiva:",solveElimDetail:"1. Reducir a forma escalonada superior\n2. Sustitución hacia atrás para obtener x",solveVerify:"Verificación  A·x = b:",solveRow:i=>`fila ${i}:`,powerDef:n=>`Potencia de matriz: A^${n} = A multiplicada por sí misma ${n} vez/veces.`,power0:"A^0 = I (matriz identidad)",powerN:n=>`A^${n} = A · A · … · A  (${n} factores)`,powerStart:n=>`Comenzar con R = I (identidad ${n}×${n}):`,powerIter:i=>`Iteración ${i}: R = R · A`,powerIterNote:"(multiplicación matricial estándar)",powerResult:n=>`Resultado A^${n}:`}},
+  pt:{subtitle:"Calculadora de Álgebra Linear",credit:"ideia de",matrixA:"MATRIZ A",matrixB:"MATRIZ B",rows:"Linhas",cols:"Colunas",scalar:"ESCALAR k",vectorB:"VETOR b",power:"POTÊNCIA n",calculate:"▶ Calcular",result:"Resultado",procedureTitle:"Procedimento passo a passo",solveLabel:"SOLUÇÃO x",resultLabel:"RESULTADO",errors:{sameSize:"As matrizes devem ter o mesmo tamanho.",colsRows:(ac,br)=>`Colunas de A (${ac}) ≠ Linhas de B (${br})`,invalidScalar:"Valor escalar inválido.",squareMatrix:"A matriz deve ser quadrada.",singular:"A matriz é singular (det ≈ 0). Não tem inversa.",squareForSolve:"A matriz A deve ser quadrada para Ax = b.",noUniqueSol:"O sistema não tem solução única.",invalidPower:"A potência deve ser um inteiro não negativo."},s:{pos:"Posição",elem:"Elemento",diagonal:"Elementos diagonais",sum:"Soma",solution:"Solução",more:n=>`... (mais ${n} iterações)`,addVerify:(r,c)=>`A é ${r}×${c}  e  B é ${r}×${c}  ✓`,addFormula:sym=>`Operar cada elemento na posição (i,j): C[i][j] = A[i][j] ${sym} B[i][j]`,mulCompat:(k,r,c)=>`Colunas de A (${k}) = Linhas de B (${k}) ✓  →  Resultado: ${r}×${c}`,mulFormula:"Fórmula: C[i][j] = Σ A[i][l] · B[l][j]  para cada (i, j)",scaleFormula:k=>`Multiplicar cada elemento por k = ${k}: C[i][j] = k · A[i][j]`,transposeMethod:"A transposta troca linhas ↔ colunas: Aᵀ[i][j] = A[j][i]",transposeSize:(r,c)=>`Original: ${r}×${c}  →  Transposta: ${c}×${r}`,det1x1:"Matriz 1×1: o determinante é o único elemento.",det2x2:"Fórmula para 2×2: det(A) = a·d − b·c",det2x2id:"Identificar os elementos:",det2x2calc:"Calcular:",detLaplace:"Expansão por cofatores da primeira linha (regra de Laplace):",detLaplaceF:"det(A) = Σ (−1)^(1+j) · A[1][j] · det(Mⱼ)",detCofactor:(j,v)=>`Cofator C[1][${j}], elemento = ${v}:`,detSumAll:"Somar todos os cofatores:",invMethod:"Método: Gauss-Jordan — construir a matriz aumentada [A | I].",invMethodDetail:"Aplicar operações de linha até A → I. O lado direito torna-se A⁻¹.",invVerifyDet:"Verificar que det(A) ≠ 0:",invBuild:n=>`Construir [A | I${n}]:`,invElim:"Aplicar eliminação de Gauss-Jordan:",invElimDetail:"Para cada coluna:\n  1. Escolher pivô (primeiro elemento não nulo)\n  2. Normalizar a linha do pivô\n  3. Eliminar a coluna nas outras linhas",invResult:"Resultado — A⁻¹:",rankDef:"Rank = número de pivôs não nulos na forma escalonada (linhas linearmente independentes).",rankElim:"Aplicar eliminação Gaussiana:",rankElimDetail:"Para cada coluna:\n  1. Encontrar pivô não nulo\n  2. Trocar linhas se necessário\n  3. Normalizar linha do pivô\n  4. Eliminar a coluna nas linhas restantes",rankCount:"Contar linhas com pivô ≠ 0:",traceDef:"Traço = soma dos elementos da diagonal principal.",traceFormula:"tr(A) = Σ A[i][i]",solveSystem:n=>`Sistema de ${n} equações com ${n} incógnitas: Ax = b`,solveAug:"Construir a matriz aumentada [A | b]:",solveElim:"Aplicar eliminação Gaussiana com substituição regressiva:",solveElimDetail:"1. Reduzir à forma triangular superior\n2. Substituição de trás para frente para obter x",solveVerify:"Verificação  A·x = b:",solveRow:i=>`linha ${i}:`,powerDef:n=>`Potência de matriz: A^${n} = A multiplicada por si mesma ${n} vez/vezes.`,power0:"A^0 = I (matriz identidade)",powerN:n=>`A^${n} = A · A · … · A  (${n} fatores)`,powerStart:n=>`Começar com R = I (identidade ${n}×${n}):`,powerIter:i=>`Iteração ${i}: R = R · A`,powerIterNote:"(multiplicação matricial padrão)",powerResult:n=>`Resultado A^${n}:`}}
+};
+
+const OPERATIONS=[{id:"add",label:"A + B",twoMatrix:true},{id:"sub",label:"A − B",twoMatrix:true},{id:"mul",label:"A × B",twoMatrix:true},{id:"scale",label:"k · A",scalar:true},{id:"transpose",label:"Aᵀ",single:true},{id:"det",label:"det(A)",single:true},{id:"inv",label:"A⁻¹",single:true},{id:"rank",label:"rank(A)",single:true},{id:"trace",label:"tr(A)",single:true},{id:"solve",label:"Ax = b",solve:true},{id:"power",label:"Aⁿ",power:true}];
+const LANGS=[{code:"en",flag:"🇺🇸"},{code:"tr",flag:"🇹🇷"},{code:"es",flag:"🇪🇸"},{code:"pt",flag:"🇧🇷"}];
+
+function parseMat(cells,rows,cols){return Array.from({length:rows},(_,i)=>Array.from({length:cols},(_,j)=>{const v=parseFloat(cells[i*cols+j]||"0");return isNaN(v)?0:v;}));}
+function fmt(n){if(n===undefined||n===null)return"—";const r=Math.round(n*1e10)/1e10;return r===0?"0":String(r);}
+function matAdd(A,B){return A.map((row,i)=>row.map((v,j)=>v+B[i][j]));}
+function matSub(A,B){return A.map((row,i)=>row.map((v,j)=>v-B[i][j]));}
+function matMul(A,B){const r=A.length,c=B[0].length,k=B.length;return Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>Array.from({length:k},(_,l)=>A[i][l]*B[l][j]).reduce((a,b)=>a+b,0)));}
+function matScale(A,s){return A.map(row=>row.map(v=>v*s));}
+function transposeM(A){return A[0].map((_,j)=>A.map(row=>row[j]));}
+function determinant(A){const n=A.length;if(n===1)return A[0][0];if(n===2)return A[0][0]*A[1][1]-A[0][1]*A[1][0];let det=0;for(let c=0;c<n;c++){const m=A.slice(1).map(row=>[...row.slice(0,c),...row.slice(c+1)]);det+=(c%2===0?1:-1)*A[0][c]*determinant(m);}return det;}
+function inverse(A){const n=A.length,aug=A.map((row,i)=>{const id=Array(n).fill(0);id[i]=1;return[...row,...id];});for(let col=0;col<n;col++){let pr=-1;for(let r=col;r<n;r++){if(Math.abs(aug[r][col])>1e-12){pr=r;break;}}if(pr===-1)return null;[aug[col],aug[pr]]=[aug[pr],aug[col]];const piv=aug[col][col];aug[col]=aug[col].map(v=>v/piv);for(let r=0;r<n;r++){if(r===col)continue;const f=aug[r][col];aug[r]=aug[r].map((v,k)=>v-f*aug[col][k]);}}return aug.map(row=>row.slice(n));}
+function gaussElim(A,b){const n=A.length,aug=A.map((row,i)=>[...row,b[i]]);for(let col=0;col<n;col++){let pr=-1;for(let r=col;r<n;r++){if(Math.abs(aug[r][col])>1e-12){pr=r;break;}}if(pr===-1)return null;[aug[col],aug[pr]]=[aug[pr],aug[col]];const piv=aug[col][col];aug[col]=aug[col].map(v=>v/piv);for(let r=0;r<n;r++){if(r===col)continue;const f=aug[r][col];aug[r]=aug[r].map((v,k)=>v-f*aug[col][k]);}}return aug.map(row=>row[n]);}
+function matRank(A){const m=A.map(r=>[...r]);let r=0;for(let col=0;col<m[0].length&&r<m.length;col++){let pr=-1;for(let i=r;i<m.length;i++){if(Math.abs(m[i][col])>1e-12){pr=i;break;}}if(pr===-1)continue;[m[r],m[pr]]=[m[pr],m[r]];const piv=m[r][col];m[r]=m[r].map(v=>v/piv);for(let i=0;i<m.length;i++){if(i===r)continue;const f=m[i][col];m[i]=m[i].map((v,k)=>v-f*m[r][k]);}r++;}return r;}
+function matTrace(A){return A.reduce((s,row,i)=>s+row[i],0);}
+
+function genSteps(op,lang,A,B,scalar,bVec,power,result){
+  const s=T[lang].s;
+  if(op==="add"||op==="sub"){const sym=op==="add"?"+":"−",sign=op==="add"?1:-1;const steps=[{label:s.addVerify(A.length,A[0].length),formula:""},{label:s.addFormula(sym),formula:""}];A.forEach((row,i)=>row.forEach((a,j)=>{const b=B[i][j],c=a+sign*b;steps.push({label:`${s.pos} (${i+1}, ${j+1})`,formula:`C[${i+1}][${j+1}] = ${fmt(a)} ${sym} ${fmt(b)} = ${fmt(c)}`});}));return steps;}
+  if(op==="mul"){const r=A.length,c=B[0].length,k=B.length;const steps=[{label:s.mulCompat(k,r,c),formula:""},{label:s.mulFormula,formula:""}];for(let i=0;i<r;i++)for(let j=0;j<c;j++){const terms=Array.from({length:k},(_,l)=>`${fmt(A[i][l])}·${fmt(B[l][j])}`).join(" + ");const val=Array.from({length:k},(_,l)=>A[i][l]*B[l][j]).reduce((a,b)=>a+b,0);steps.push({label:`${s.elem} C[${i+1}][${j+1}]`,formula:`${terms} = ${fmt(val)}`});}return steps;}
+  if(op==="scale"){const k=scalar;const steps=[{label:s.scaleFormula(fmt(k)),formula:""}];A.forEach((row,i)=>row.forEach((a,j)=>{steps.push({label:`${s.pos} (${i+1}, ${j+1})`,formula:`${fmt(k)} · ${fmt(a)} = ${fmt(k*a)}`});}));return steps;}
+  if(op==="transpose"){const steps=[{label:s.transposeMethod,formula:s.transposeSize(A.length,A[0].length)}];A.forEach((row,i)=>row.forEach((a,j)=>{steps.push({label:`A[${i+1}][${j+1}] → Aᵀ[${j+1}][${i+1}]`,formula:`= ${fmt(a)}`});}));return steps;}
+  if(op==="det"){const n=A.length;if(n===1)return[{label:s.det1x1,formula:`det(A) = ${fmt(A[0][0])}`}];if(n===2)return[{label:s.det2x2,formula:""},{label:s.det2x2id,formula:`a = ${fmt(A[0][0])},  b = ${fmt(A[0][1])}\nc = ${fmt(A[1][0])},  d = ${fmt(A[1][1])}`},{label:s.det2x2calc,formula:`(${fmt(A[0][0])} · ${fmt(A[1][1])}) − (${fmt(A[0][1])} · ${fmt(A[1][0])})\n= ${fmt(A[0][0]*A[1][1])} − ${fmt(A[0][1]*A[1][0])}\n= ${fmt(A[0][0]*A[1][1]-A[0][1]*A[1][0])}`}];const steps=[{label:s.detLaplace,formula:s.detLaplaceF}];A[0].forEach((val,j)=>{const m=A.slice(1).map(row=>[...row.slice(0,j),...row.slice(j+1)]);const md=determinant(m);const sgn=j%2===0?"+":"−";steps.push({label:s.detCofactor(j+1,fmt(val)),formula:`${sgn} ${fmt(val)} · det(M${j+1}) = ${sgn} ${fmt(val)} · ${fmt(md)} = ${fmt((j%2===0?1:-1)*val*md)}`});});steps.push({label:s.detSumAll,formula:`det(A) = ${fmt(result)}`});return steps;}
+  if(op==="inv"){const n=A.length;return[{label:s.invMethod,formula:s.invMethodDetail},{label:s.invVerifyDet,formula:`det(A) = ${fmt(determinant(A))}  ≠ 0  ✓`},{label:s.invBuild(n),formula:A.map((row,i)=>{const id=Array(n).fill(0);id[i]=1;return`[ ${row.map(fmt).join("  ")} | ${id.join("  ")} ]`;}).join("\n")},{label:s.invElim,formula:s.invElimDetail},{label:s.invResult,formula:result?result.map(r=>"[ "+r.map(fmt).join("  ")+" ]").join("\n"):""}];}
+  if(op==="rank")return[{label:s.rankDef,formula:""},{label:s.rankElim,formula:s.rankElimDetail},{label:s.rankCount,formula:`rank(A) = ${result}`}];
+  if(op==="trace")return[{label:s.traceDef,formula:s.traceFormula},{label:s.diagonal,formula:A.map((row,i)=>`A[${i+1}][${i+1}] = ${fmt(row[i])}`).join("\n")},{label:s.sum,formula:A.map((row,i)=>fmt(row[i])).join(" + ")+" = "+fmt(result)}];
+  if(op==="solve"){const n=A.length,b=bVec;const steps=[{label:s.solveSystem(n),formula:A.map((row,i)=>row.map((v,j)=>`${fmt(v)}x${j+1}`).join(" + ")+` = ${fmt(b[i])}`).join("\n")},{label:s.solveAug,formula:A.map((row,i)=>`[ ${row.map(fmt).join("  ")} | ${fmt(b[i])} ]`).join("\n")},{label:s.solveElim,formula:s.solveElimDetail}];if(Array.isArray(result)){steps.push({label:s.solution,formula:result.map((row,i)=>`x${i+1} = ${fmt(row[0])}`).join("\n")});steps.push({label:s.solveVerify,formula:A.map((row,i)=>{const val=row.reduce((acc,a,j)=>acc+a*result[j][0],0);return`${s.solveRow(i+1)} ${fmt(val)} ≈ ${fmt(b[i])}  ✓`;}).join("\n")});}return steps;}
+  if(op==="power"){const n=power;const steps=[{label:s.powerDef(n),formula:n===0?s.power0:s.powerN(n)},{label:s.powerStart(A.length),formula:A.map((_,i)=>"[ "+A[0].map((__,j)=>(i===j?"1":"0")).join("  ")+" ]").join("\n")}];for(let i=0;i<Math.min(n,4);i++)steps.push({label:s.powerIter(i+1),formula:s.powerIterNote});if(n>4)steps.push({label:s.more(n-4),formula:""});steps.push({label:s.powerResult(n),formula:result?result.map(r=>"[ "+r.map(fmt).join("  ")+" ]").join("\n"):""});return steps;}
+  return[];
+}
+
+function MatrixInput({label,rows,cols,onRowsChange,onColsChange,cells,onCellChange,t}){
+  return h('div',null,
+    h('div',{className:'section-title'},label),
+    h('div',{className:'size-controls'},
+      h('label',null,t.rows),
+      h('input',{className:'size-input',type:'number',min:1,max:6,value:rows,onChange:e=>onRowsChange(Math.max(1,Math.min(6,+e.target.value)))}),
+      h('label',null,t.cols),
+      h('input',{className:'size-input',type:'number',min:1,max:6,value:cols,onChange:e=>onColsChange(Math.max(1,Math.min(6,+e.target.value)))})
+    ),
+    h('div',{className:'matrix-bracket'},
+      h('span',{className:'bracket'},'['),
+      h('div',{className:'matrix-grid',style:{gridTemplateColumns:`repeat(${cols}, 56px)`}},
+        Array.from({length:rows*cols},(_,idx)=>h('input',{key:idx,className:'matrix-cell',type:'text',value:cells[idx]||'',onChange:e=>onCellChange(idx,e.target.value),placeholder:'0'}))
+      ),
+      h('span',{className:'bracket'},']')
+    )
+  );
+}
+
+function ResultMatrix({M,label}){
+  if(!M)return null;
+  if(typeof M==='number')return h('div',null,h('div',{className:'section-title'},label),h('div',{className:'result-value'},fmt(M)));
+  const cols=M[0].length;
+  return h('div',null,
+    h('div',{className:'section-title'},label),
+    h('div',{className:'matrix-bracket'},
+      h('span',{className:'bracket'},'['),
+      h('div',{className:'matrix-grid',style:{gridTemplateColumns:`repeat(${cols}, 56px)`}},
+        M.map((row,i)=>row.map((v,j)=>h('div',{key:`${i}-${j}`,className:'result-cell'},fmt(v))))
+      ),
+      h('span',{className:'bracket'},']')
+    )
+  );
+}
+
+function ProcedurePanel({steps,title}){
+  if(!steps||steps.length===0)return null;
+  return h('div',{className:'procedure-section'},
+    h('div',{className:'procedure-title'},title),
+    h('div',{className:'step-list'},
+      steps.map((step,idx)=>h('div',{className:'step-item',key:idx},
+        h('div',{className:'step-num'},idx+1),
+        h('div',{className:'step-body'},
+          h('div',{className:'step-label'},step.label),
+          step.formula?h('div',{className:'step-formula'},step.formula):null
+        )
+      ))
+    )
+  );
+}
+
+function App(){
+  const [lang,setLang]=useState('en');
+  const t=T[lang];
+  const [op,setOp]=useState('add');
+  const [aRows,setARows]=useState(2);const [aCols,setACols]=useState(2);
+  const [bRows,setBRows]=useState(2);const [bCols,setBCols]=useState(2);
+  const [aCells,setACells]=useState({});const [bCells,setBCells]=useState({});
+  const [scalar,setScalar]=useState('2');const [bVec,setBVec]=useState({});const [power,setPower]=useState('2');
+  const [result,setResult]=useState(null);const [procedure,setProcedure]=useState([]);const [error,setError]=useState('');
+  const opCfg=OPERATIONS.find(o=>o.id===op);
+  const cellSetter=setter=>(idx,val)=>setter(prev=>({...prev,[idx]:val}));
+  function changeLang(l){setLang(l);setResult(null);setProcedure([]);setError('');}
+  function calculate(){
+    setError('');setResult(null);setProcedure([]);const e=t.errors;
+    try{
+      const A=parseMat(aCells,aRows,aCols);let res;
+      if(op==='add'||op==='sub'){if(aRows!==bRows||aCols!==bCols)throw new Error(e.sameSize);const B=parseMat(bCells,bRows,bCols);res=op==='add'?matAdd(A,B):matSub(A,B);setProcedure(genSteps(op,lang,A,B,null,null,null,res));}
+      else if(op==='mul'){if(aCols!==bRows)throw new Error(e.colsRows(aCols,bRows));const B=parseMat(bCells,bRows,bCols);res=matMul(A,B);setProcedure(genSteps(op,lang,A,B,null,null,null,res));}
+      else if(op==='scale'){const k=parseFloat(scalar);if(isNaN(k))throw new Error(e.invalidScalar);res=matScale(A,k);setProcedure(genSteps(op,lang,A,null,k,null,null,res));}
+      else if(op==='transpose'){res=transposeM(A);setProcedure(genSteps(op,lang,A,null,null,null,null,res));}
+      else if(op==='det'){if(aRows!==aCols)throw new Error(e.squareMatrix);res=determinant(A);setProcedure(genSteps(op,lang,A,null,null,null,null,res));}
+      else if(op==='inv'){if(aRows!==aCols)throw new Error(e.squareMatrix);const d=determinant(A);if(Math.abs(d)<1e-12)throw new Error(e.singular);res=inverse(A);setProcedure(genSteps(op,lang,A,null,null,null,null,res));}
+      else if(op==='rank'){res=matRank(A);setProcedure(genSteps(op,lang,A,null,null,null,null,res));}
+      else if(op==='trace'){if(aRows!==aCols)throw new Error(e.squareMatrix);res=matTrace(A);setProcedure(genSteps(op,lang,A,null,null,null,null,res));}
+      else if(op==='solve'){if(aRows!==aCols)throw new Error(e.squareForSolve);const b=Array.from({length:aRows},(_,i)=>parseFloat(bVec[i]||'0')||0);const x=gaussElim(A,b);if(!x)throw new Error(e.noUniqueSol);res=x.map(v=>[v]);setProcedure(genSteps(op,lang,A,null,null,b,null,res));}
+      else if(op==='power'){if(aRows!==aCols)throw new Error(e.squareMatrix);const n=parseInt(power);if(isNaN(n)||n<0)throw new Error(e.invalidPower);let R=A.map((row,i)=>row.map((_,j)=>(i===j?1:0)));for(let i=0;i<n;i++)R=matMul(R,A);res=R;setProcedure(genSteps(op,lang,A,null,null,null,n,res));}
+      setResult(res);
+    }catch(err){setError(err.message);}
+  }
+  const showB=opCfg&&opCfg.twoMatrix,showScalar=opCfg&&opCfg.scalar,showSolve=opCfg&&opCfg.solve,showPower=opCfg&&opCfg.power;
+  return h('div',{className:'app'},
+    h('div',{className:'header-row'},
+      h('h1',null,'MATRIX',h('br'),'SOLVER'),
+      h('div',{className:'pill-switch'},LANGS.map(l=>h('button',{key:l.code,className:'pill-btn'+(lang===l.code?' active':''),onClick:()=>changeLang(l.code),title:l.code.toUpperCase()},l.flag)))
+    ),
+    h('div',{className:'subtitle'},t.subtitle),
+    h('div',{className:'credit'},t.credit,' ',h('span',null,'Tiago de Souza')),
+    h('div',{className:'ops-grid'},OPERATIONS.map(o=>h('button',{key:o.id,className:'op-btn'+(op===o.id?' active':''),onClick:()=>{setOp(o.id);setResult(null);setProcedure([]);setError('');}},o.label))),
+    h('div',{className:'section'},
+      h('div',{className:'matrices-row'},
+        h(MatrixInput,{label:t.matrixA,rows:aRows,cols:aCols,onRowsChange:setARows,onColsChange:setACols,cells:aCells,onCellChange:cellSetter(setACells),t}),
+        showB&&h(Fragment,null,
+          h('div',{className:'op-symbol'},op==='add'?'+':op==='sub'?'−':'×'),
+          h(MatrixInput,{label:t.matrixB,rows:bRows,cols:bCols,onRowsChange:setBRows,onColsChange:setBCols,cells:bCells,onCellChange:cellSetter(setBCells),t})
+        ),
+        showScalar&&h('div',{style:{display:'flex',flexDirection:'column',gap:'0.5rem'}},h('div',{className:'section-title'},t.scalar),h('input',{className:'scalar-input',value:scalar,onChange:e=>setScalar(e.target.value),placeholder:'2'})),
+        showSolve&&h('div',null,h('div',{className:'section-title'},t.vectorB),h('div',{className:'matrix-bracket'},h('span',{className:'bracket'},'['),h('div',{className:'matrix-grid',style:{gridTemplateColumns:'56px'}},Array.from({length:aRows},(_,i)=>h('input',{key:i,className:'matrix-cell',type:'text',value:bVec[i]||'',onChange:e=>setBVec(prev=>({...prev,[i]:e.target.value})),placeholder:'0'}))),h('span',{className:'bracket'},']'))),
+        showPower&&h('div',{style:{display:'flex',flexDirection:'column',gap:'0.5rem'}},h('div',{className:'section-title'},t.power),h('input',{className:'scalar-input',value:power,onChange:e=>setPower(e.target.value),placeholder:'2'}))
+      ),
+      h('button',{className:'solve-btn',onClick:calculate},t.calculate),
+      error&&h('div',{className:'error'},'⚠ ',error)
+    ),
+    result!==null&&!error&&h('div',{className:'result-section'},
+      h('div',{className:'tag'},t.result),
+      typeof result==='number'?h('div',{className:'result-value'},fmt(result)):Array.isArray(result)?h(ResultMatrix,{M:result,label:op==='solve'?t.solveLabel:op==='inv'?'A⁻¹':op==='transpose'?'Aᵀ':op==='power'?`A^${power}`:t.resultLabel}):null,
+      h(ProcedurePanel,{steps:procedure,title:t.procedureTitle})
+    ),
+    h('footer',null,h('span',null,t.credit,' ',h('b',null,'Tiago de Souza · built with Claude AI')))
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
